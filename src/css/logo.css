@@ -1,0 +1,15 @@
+/* Brand mark. Colours come from theme.css, so it follows dark/light mode. */
+.logo {
+  display: inline-block;
+  width: auto;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.logo-m {
+  fill: var(--text);
+}
+
+.logo-k {
+  fill: var(--brand);
+}

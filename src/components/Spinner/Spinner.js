@@ -1,22 +1,30 @@
 import React from "react";
-import { motion } from "framer-motion";
-import loading from "./spin-back.gif";
+import { LogoPaths } from "../Logo";
+import "../../css/spinner.css";
 
 const Spinner = () => {
   return (
-    <div className="container">
-      <motion.div
-        animate={{
-          scale: [0.5, 1.3, 1],
-        }}
-        transition={{
-          ease: "linear",
-          duration: 2,
-          x: { duration: 1 },
-        }}
-      >
-        <img src={loading} alt="cur" className="center-loading" />
-      </motion.div>
+    <div className="loader" role="status" aria-label="Loading">
+      <svg className="loader-logo" viewBox="0 0 480 480" aria-hidden="true">
+        <circle className="loader-track" cx="240" cy="240" r="172" />
+        <circle
+          className="loader-arc"
+          cx="240"
+          cy="240"
+          r="172"
+          pathLength="100"
+        />
+        <circle
+          className="loader-arc loader-arc-inner"
+          cx="240"
+          cy="240"
+          r="150"
+          pathLength="100"
+        />
+        <g className="loader-mark" transform="translate(138.3 172.8) scale(2.1)">
+          <LogoPaths />
+        </g>
+      </svg>
     </div>
   );
 };

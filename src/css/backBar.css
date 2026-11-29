@@ -1,0 +1,44 @@
+/* Back button for detail pages. Fixed, so it stays reachable on long case studies. */
+.back-bar {
+  position: fixed;
+  top: 102px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.back-bar .pf-btn {
+  flex-shrink: 0;
+  min-height: 44px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand) !important;
+}
+
+.back-bar .pf-btn:hover {
+  color: var(--on-brand) !important;
+  transform: none;
+  filter: brightness(1.08);
+}
+
+.back-bar .pf-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.back-bar-title {
+  min-width: 0;
+  padding-right: 18px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

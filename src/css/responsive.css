@@ -33,12 +33,6 @@
     background: var(--hero-scrim-mobile);
     
   }
-  .ring {
-    display: none;
-  }
-  .dot {
-    display: none;
-  }
 
   .mouse {
     margin-top: 7%;
@@ -142,17 +136,8 @@
 
 /* Extra large devices (large laptops and desktops, 1200px and up) */
 @media only screen and (min-width: 1260px) {
-  .ring {
-    width: 34px;
-    height: 34px;
-    display: block;
-  }  #code_src{
+  #code_src{
     display: inline;
-  }
-  .dot {
-    width: 12px;
-    height: 12px;
-    display: block;
   }
 
   #heading {

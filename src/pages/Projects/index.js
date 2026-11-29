@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { getCached } from "../../utils/firebaseCache";
 import Card from "../../components/ProjectShowModel/Card";
 import Reveal from "../../components/UI/Reveal";
+import { worksPosition } from "../../utils/worksPosition";
 import "../../css/works.css";
 
 const FILTERS = [
@@ -12,9 +14,10 @@ const FILTERS = [
 ];
 
 const Projects = () => {
+  const isReturning = useNavigationType() === "POP";
   const [projects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
-  const [filter, setFilter] = useState("all");
+  const [filter, setFilter] = useState(isReturning ? worksPosition.filter : "all");
 
   useEffect(() => {
     let alive = true;
@@ -33,6 +36,20 @@ const Projects = () => {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    worksPosition.filter = filter;
+  }, [filter]);
+
+  // Coming back from a project: return to where the visitor was in the list
+  useEffect(() => {
+    if (status !== "ready") return undefined;
+    const y = worksPosition.scrollY;
+    worksPosition.scrollY = 0;
+    if (!isReturning || !y) return undefined;
+    const t = setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 50);
+    return () => clearTimeout(t);
+  }, [status, isReturning]);
 
   const counts = useMemo(() => {
     const c = { all: projects.length };

@@ -1,17 +1,16 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import Markdown from "markdown-to-jsx";
 import { Link } from "react-router-dom";
+import BackBar from "../UI/BackBar";
 
 
 function importAll(r) {
   return r.keys().map(r);
 }
 
-const ProjView = () => {
-  const location = useLocation();
-  const { projId, projName, projCat,projectLink } = location.state;
-  const navigate = useNavigate();
+const ProjDetails = ({ project }) => {
+  const { projId, projName, projCat,projectLink } = project;
   let images;
 
 
@@ -53,19 +52,7 @@ const ProjView = () => {
   return (
     <>
       <div className="container mt-5 pt-4 ">
-        <div className="d-flex align-items-center mt-4">
-          <span
-            onClick={() => navigate(-1)}
-            className="nav-link  p-0 me-2"
-            style={{
-              cursor: "pointer",
-              textDecoration: "underline",
-            }}
-          >
-            Projects
-          </span>
-          <span style={{ color: "var(--text-muted)" }}> / {projName}</span>
-        </div>
+        <BackBar to="/projects" label="Back to Works" title={projName} />
        
         <div className=" mt-5 mb-5"> </div>
         {projCat === "casestudy" &&
@@ -92,6 +79,12 @@ const ProjView = () => {
       </div>
     </>
   );
+};
+
+// The project arrives as router state, so a directly opened URL has nothing to show
+const ProjView = () => {
+  const { state } = useLocation();
+  return state ? <ProjDetails project={state} /> : <Navigate to="/projects" replace />;
 };
 
 export default ProjView;

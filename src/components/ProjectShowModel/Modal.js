@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { BsArrowRight, BsArrowUpRight } from "react-icons/bs";
 import { projectTitle } from "./Listing";
+import { saveWorksScroll } from "../../utils/worksPosition";
+
 const Modal = ({ data, close }) => {
   const {
     id,
@@ -70,6 +72,7 @@ const Modal = ({ data, close }) => {
           <div className="pf-actions mt-0">
             <Link
               to="/projects/projview"
+              onClick={() => saveWorksScroll()}
               state={{
                 projId: id,
                 projName: projectName,
