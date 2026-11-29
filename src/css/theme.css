@@ -14,7 +14,6 @@
   --link: rgb(193, 193, 193);
   --navbar-link: rgba(255, 255, 255, 0.55);
   --brand: #e3874f;
-  --ring: rgba(255, 255, 255, 0.808);
 
   --menu-bg: #222222;
   --menu-fg: #fafafa;
@@ -47,7 +46,6 @@
   --link: rgb(60, 60, 60);
   --navbar-link: rgb(60, 60, 60);
   --brand: #a84f17;
-  --ring: rgba(0, 0, 0, 0.808);
 
   --menu-bg: #f3f4f6;
   --menu-fg: #222222;
@@ -155,16 +153,6 @@ body .vertical-timeline::before {
 
 body .vertical-timeline-element-content-arrow {
   border-right-color: var(--timeline-bg);
-}
-
-/* spin-back.gif is opaque black, so flip it to white on the white page */
-:root[data-theme="light"] .center-loading {
-  filter: invert(1);
-}
-
-/* brand.png is a white mark with a dark outline */
-:root[data-theme="light"] .navbar a img {
-  filter: invert(1);
 }
 
 /* landing-large.jpg has an opaque black backdrop; this is the same art cut out */

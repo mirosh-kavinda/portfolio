@@ -1,0 +1,64 @@
+/* Loading logo. Colours come from theme.css, so it follows dark/light mode. */
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+.loader-logo {
+  width: 200px;
+  height: 200px;
+  overflow: visible;
+}
+
+.loader-track,
+.loader-arc {
+  fill: none;
+}
+
+.loader-track {
+  stroke: var(--brand-soft);
+  stroke-width: 10;
+}
+
+.loader-arc {
+  stroke: var(--brand);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 30 70;
+  transform-origin: 240px 240px;
+  animation: loader-spin 1.2s linear infinite;
+}
+
+.loader-arc-inner {
+  stroke-width: 4;
+  stroke-dasharray: 15 85;
+  opacity: 0.55;
+  animation-duration: 1.8s;
+  animation-direction: reverse;
+}
+
+.loader-mark {
+  animation: loader-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-arc,
+  .loader-mark {
+    animation: none;
+  }
+}

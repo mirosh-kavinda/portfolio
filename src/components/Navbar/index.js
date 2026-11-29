@@ -1,4 +1,4 @@
-import brandImg from "../../images/brand.png";
+import Logo from "../Logo";
 import { Link, NavLink } from "react-router-dom";
 import "../../css/navbar.css";
 import { motion } from "framer-motion";
@@ -28,7 +28,7 @@ const Navbar = () => {
           transition={{ ease: "linear", duration: 2 }}
         >
           <Link className="mx-2" to="/" aria-label="Home">
-            <img src={brandImg} alt="" />
+            <Logo />
           </Link>
         </motion.div>
         <div className="d-flex align-items-center">

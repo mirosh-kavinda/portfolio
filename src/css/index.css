@@ -43,17 +43,6 @@ html {
 .loading {
   background-color: var(--bg);
 }
-.center-loading {
-  text-align: center;
-  display: block;
-  justify-content: center;
-  align-items: center;
-  margin: auto;
-  padding: auto;
-  height: 200px;
-  width: 200px;
-  margin-top: 30vh;
-}
 
 .App {
   z-index: 1000000;
@@ -71,24 +60,6 @@ html {
   letter-spacing: 0em;
 }
 
-/* cursor styles  */
-.ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 39px;
-  height: 39px;
-  border: 2px solid var(--ring);
-  border-radius: 100%;
-  transform: translate(-50%, -50%);
-  -webkit-transition-duration: 100ms;
-  transition-duration: 100ms;
-  -webkit-transition-timing-function: ease-out;
-  transition-timing-function: ease-out;
-  will-change: width, height, transform, border;
-  z-index: 10000000;
-  pointer-events: none;
-}
 .context {
   margin-top: 10%;
 }

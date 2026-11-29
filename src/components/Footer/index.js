@@ -66,7 +66,7 @@ const Footer = () => {
               </div>
               <p className="footer-head col-md-5 col-sm-3">
                 <AiOutlineCopyright />
-                2025 Alright reserved for @mirosh_kavinda{" "}
+                {new Date().getFullYear()} All rights reserved for @mirosh_kavinda{" "}
                 <a href={landingData?.webCode} id="code_src">
                   {" "}
                   <AiOutlineCode className="mx-2 rounded link surface" />
