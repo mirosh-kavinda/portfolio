@@ -324,3 +324,8 @@
     animation: none;
   }
 }
+
+/* Spec-driven covers are drawn with text, so the modal must not crop them */
+.modal__image.is-contained {
+  object-fit: contain;
+}

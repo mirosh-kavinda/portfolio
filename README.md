@@ -122,6 +122,11 @@ The site caches `siteData` and `projects` in the visitor's browser for an hour
 (`src/utils/firebaseCache.js`), so console edits reach returning visitors within that time.
 The loading screen stays up until `siteData` has loaded.
 
+Spec-driven projects live in `siteData/specProjects`. Each has its own `cardImg` and an `artifacts`
+list (final design only), which the Works page shows as cards under UX case studies.
+`details` on a project (overview, facts, architecture, tech) or an artifact (overview, facts, flows,
+decisions, palette, type) fills its details page.
+
 The shape of the main nodes:
 
 ```json

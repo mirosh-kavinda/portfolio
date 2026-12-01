@@ -1,5 +1,5 @@
 import React from "react";
-import { FaFigma, FaGithub, FaLaptopCode, FaPaintBrush } from "react-icons/fa";
+import { FaFigma, FaFileAlt, FaGithub, FaLaptopCode, FaPaintBrush } from "react-icons/fa";
 import { BsArrowRight, BsArrowUpRight } from "react-icons/bs";
 import "../../css/works.css";
 
@@ -9,7 +9,9 @@ export function projectTitle({ displayName, projectName = "" }) {
   return projectName.charAt(0).toUpperCase() + projectName.slice(1);
 }
 
-function cardImage(id) {
+/** Spec-driven projects carry their own image path; the others use a bundled file. */
+export function cardImage({ id, specDriven, cardImg }) {
+  if (specDriven) return cardImg || null;
   try {
     return require(`../../images/projects/ProjCardView/${id}.png`);
   } catch {
@@ -18,10 +20,10 @@ function cardImage(id) {
 }
 
 const Listing = ({ data, open }) => {
-  const { category, cardDesc, id, projectLink } = data;
+  const { category, cardDesc, isArtifact, projectLink } = data;
   const isDev = category === "dev";
   const title = projectTitle(data);
-  const image = cardImage(id);
+  const image = cardImage(data);
 
   return (
     <article className="work-card">
@@ -55,10 +57,10 @@ const Listing = ({ data, open }) => {
               href={projectLink}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${title} on ${isDev ? "GitHub" : "Figma"}`}
+              aria-label={`${title} on ${isDev ? "GitHub" : isArtifact ? "Claude" : "Figma"}`}
             >
-              {isDev ? <FaGithub size={15} /> : <FaFigma size={14} />}
-              {isDev ? "Code" : "Figma"}
+              {isDev ? <FaGithub size={15} /> : isArtifact ? <FaFileAlt size={13} /> : <FaFigma size={14} />}
+              {isDev ? "Code" : isArtifact ? "Artifact" : "Figma"}
               <BsArrowUpRight size={11} />
             </a>
           )}
