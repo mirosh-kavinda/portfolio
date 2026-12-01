@@ -3,6 +3,7 @@ import { useNavigationType } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { getCached } from "../../utils/firebaseCache";
 import Card from "../../components/ProjectShowModel/Card";
+import { useSiteData } from "../../context/SiteDataContext";
 import Reveal from "../../components/UI/Reveal";
 import { worksPosition } from "../../utils/worksPosition";
 import "../../css/works.css";
@@ -13,9 +14,25 @@ const FILTERS = [
   { key: "casestudy", label: "UX case studies" },
 ];
 
+/** The final design artifact of a project, shown as its own UX case study card. */
+const artifactCards = (project) =>
+  Object.values(project.artifacts || {}).map((a) => ({
+    id: a.id,
+    displayName: a.title,
+    category: "casestudy",
+    specDriven: true,
+    isArtifact: true,
+    cardImg: a.image,
+    cardDesc: a.desc,
+    description: `${a.desc} Part of ${project.displayName}, a spec-driven development project.`,
+    projectLink: a.url,
+    details: a.details,
+  }));
+
 const Projects = () => {
   const isReturning = useNavigationType() === "POP";
-  const [projects, setProjects] = useState([]);
+  const { siteData } = useSiteData();
+  const [baseProjects, setProjects] = useState([]);
   const [status, setStatus] = useState("loading"); // loading | ready | error
   const [filter, setFilter] = useState(isReturning ? worksPosition.filter : "all");
 
@@ -50,6 +67,15 @@ const Projects = () => {
     const t = setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 50);
     return () => clearTimeout(t);
   }, [status, isReturning]);
+
+  const specProjects = useMemo(
+    () => Object.values(siteData?.specProjects || {}).filter(Boolean),
+    [siteData]
+  );
+  const projects = useMemo(
+    () => [...specProjects, ...specProjects.flatMap(artifactCards), ...baseProjects],
+    [specProjects, baseProjects]
+  );
 
   const counts = useMemo(() => {
     const c = { all: projects.length };

@@ -4,7 +4,7 @@ import { IoCloseCircleOutline } from "react-icons/io5";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { BsArrowRight, BsArrowUpRight } from "react-icons/bs";
-import { projectTitle } from "./Listing";
+import { cardImage, projectTitle } from "./Listing";
 import { saveWorksScroll } from "../../utils/worksPosition";
 
 const Modal = ({ data, close }) => {
@@ -14,8 +14,12 @@ const Modal = ({ data, close }) => {
     category,
     description,
     image,
-    projectLink
+    projectLink,
+    specDriven,
+    isArtifact,
+    details
   } = data;
+  const cover = cardImage(data);
 
   const modalVariants = {
     open: {
@@ -46,12 +50,12 @@ const Modal = ({ data, close }) => {
       variants={modalVariants}
       onClick={(e) => e.stopPropagation()}
     >
-      <motion.img
-        className="modal__image"
+      {cover && <motion.img
+        className={`modal__image ${specDriven ? "is-contained" : ""}`}
         alt={projectTitle(data)}
-        src={require(`../../images/projects/ProjCardView/${id}.png`)}
+        src={cover}
         variants={imageVariants}
-      ></motion.img>
+      ></motion.img>}
       <motion.div className="modal__info surface" variants={modalInfoVariants}>
         <motion.div className="modal__row" variants={modalRowVariants}>
           <span className="pf-badge">
@@ -70,20 +74,21 @@ const Modal = ({ data, close }) => {
         </motion.div>
         <motion.div className="modal__row" variants={modalRowVariants}>
           <div className="pf-actions mt-0">
-            <Link
+            {(!specDriven || details) && <Link
               to="/projects/projview"
               onClick={() => saveWorksScroll()}
               state={{
                 projId: id,
-                projName: projectName,
+                projName: details ? projectTitle(data) : projectName,
                 projDir: image,
                 projCat: category,
                 projectLink: projectLink,
+                ...(details && { details, cover }),
               }}
               className="pf-btn pf-btn-primary"
             >
               {category === "casestudy" ? "View case study" : "Read more"} <BsArrowRight />
-            </Link>
+            </Link>}
             {projectLink && (
               <a
                 href={projectLink}
@@ -91,7 +96,7 @@ const Modal = ({ data, close }) => {
                 rel="noopener noreferrer"
                 className="pf-btn"
               >
-                {category === "dev" ? "GitHub" : "Figma"} <BsArrowUpRight />
+                {category === "dev" ? "GitHub" : isArtifact ? "Open artifact" : "Figma"} <BsArrowUpRight />
               </a>
             )}
           </div>

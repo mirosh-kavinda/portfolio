@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import Markdown from "markdown-to-jsx";
 import { Link } from "react-router-dom";
 import BackBar from "../UI/BackBar";
+import ArtifactDetails from "./ArtifactDetails";
 
 
 function importAll(r) {
@@ -84,6 +85,7 @@ const ProjDetails = ({ project }) => {
 // The project arrives as router state, so a directly opened URL has nothing to show
 const ProjView = () => {
   const { state } = useLocation();
+  if (state?.details) return <ArtifactDetails project={state} />;
   return state ? <ProjDetails project={state} /> : <Navigate to="/projects" replace />;
 };
 
